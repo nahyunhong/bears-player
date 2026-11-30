@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11182d">
+  <meta name="description" content="안재석부터 설재민까지, 오늘 나와 인연이 닿을 두산 베어스 선수는 누구일까?">
+  <meta property="og:title" content="내 운명의 두산 베어스 선수는?">
+  <meta property="og:description" content="잠실의 밤, 선수 이름이 멈추면 나의 베어스 선수가 나타난다.">
+  <title>내 운명의 두산 베어스 선수는?</title>
+
+  <style>
+    @font-face {
+      font-family: Galmuri;
+      src: url("https://cdn.jsdelivr.net/npm/galmuri@2.40.4/dist/Galmuri11-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --navy: #11182d;
+      --cream: #fff0d3;
+      --red: #ff6468;
+      --muted: #bec8d8;
+      --pixel: Galmuri, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      color: var(--cream);
+      background: var(--navy);
+      font-family: system-ui, -apple-system, sans-serif;
+      word-break: keep-all;
+    }
+
+    button, a { font: inherit; touch-action: manipulation; }
+    button { color: inherit; cursor: pointer; }
+    a { color: inherit; text-underline-offset: 4px; }
+    :focus-visible { outline: 3px solid #ffce80; outline-offset: 4px; }
+
+    header, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px clamp(14px, 5vw, 80px);
+    }
+
+    header { border-bottom: 1px solid #343d52; }
+    footer {
+      border-top: 1px solid #343d52;
+      color: #acb7c9;
+      font-size: 11px;
+    }
+
+    .brand {
+      font: 700 clamp(13px, 2vw, 19px) var(--pixel);
+      white-space: nowrap;
+    }
+
+    .brand b, h1 em { color: var(--red); font-style: normal; }
+    nav { display: flex; gap: 12px; }
+    nav button, .close {
+      min-height: 38px;
+      padding: 3px;
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      flex: 1;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      padding: clamp(30px, 5vh, 64px) 16px 38px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 63%, #2a3a56 0%, #1b2942 45%, transparent 75%),
+        #131b30;
+    }
+
+    .stars, .stands {
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .stars { inset: 0; }
+    .stars i { position: absolute; width: 2px; height: 2px; background: #fff1d7; }
+
+    .stands {
+      inset: auto 0 0;
+      height: clamp(90px, 15vw, 210px);
+      opacity: .8;
+      clip-path: polygon(0 2%, 10% 34%, 25% 61%, 40% 75%, 60% 75%, 75% 61%, 90% 34%, 100% 2%, 100% 100%, 0 100%);
+      background:
+        radial-gradient(circle, #78839a 0 1px, transparent 1.4px) 0 0 / 13px 9px,
+        repeating-linear-gradient(0deg, #182438 0 6px, #34445b 7px 9px);
+      border-bottom: 8px solid #263e43;
+    }
+
+    .eyebrow, .marquee, .screen-top, .meta, .draw, .note, h1, h2 {
+      font-family: var(--pixel);
+      font-weight: 700;
+    }
+
+    .eyebrow { margin: 0; font-size: 10px; letter-spacing: 2.5px; color: #ff9491; }
+    h1 {
+      margin: 10px 0;
+      font-size: clamp(30px, 6vw, 61px);
+      line-height: 1.25;
+      letter-spacing: -.07em;
+      text-shadow: 0 4px #0b1020;
+    }
+
+    .intro { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .machine {
+      width: min(100%, 450px);
+      margin-top: 26px;
+      overflow: hidden;
+      border: 4px solid #090e1c;
+      border-radius: 12px;
+      background: #e9dfc9;
+      box-shadow: 0 0 0 2px #4a5062, 5px 9px 0 #0b1120;
+    }
+
+    .marquee {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 15px;
+      border-top: 4px solid #ffaaa0;
+      border-bottom: 5px solid #943941;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, #ab34432b 3px 4px), #e65154;
+      font-size: 21px;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px #aa3942;
+    }
+
+    .marquee span { color: #ffdda2; font-size: 13px; }
+    .housing { padding: 16px clamp(12px, 4vw, 20px) 18px; border-top: 3px solid #171e2d; }
+
+    .screen {
+      padding: 12px 15px 14px;
+      border: 7px solid #343d50;
+      border-radius: 13px;
+      outline: 2px solid #131b2d;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 3px, #0b162432 3px 4px),
+        radial-gradient(ellipse at 50% 40%, #2b4362, #192941 75%);
+      box-shadow: inset 0 0 0 2px #101a2c;
+    }
+
+    .screen-top {
+      display: flex;
+      justify-content: space-between;
+      color: #aabacf;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .online { color: #98d6ac; }
+    .bear { display: block; width: 160px; height: 126px; margin: 0 auto; }
+    .rolling .bear { animation: hop .48s ease-in-out infinite alternate; }
+    @keyframes hop { to { transform: translateY(-5px) rotate(-2deg); } }
+
+    .result { border-top: 2px dashed #627189; padding-top: 12px; }
+    .meta { min-height: 18px; color: #ffce83; font-size: 12px; }
+    .name {
+      display: block;
+      margin: 4px 0;
+      min-height: 1.5em;
+      font: 700 clamp(25px, 7vw, 39px)/1.5 var(--pixel);
+      letter-spacing: -.04em;
+      text-shadow: 2px 3px #10182b;
+    }
+
+    .detail { min-height: 21px; color: #cad4e1; font-size: 12px; }
+    .profile-row { min-height: 26px; padding-top: 4px; color: #d8e2ef; font-size: 12px; }
+
+    .draw {
+      display: block;
+      width: 78%;
+      margin: 17px auto 0;
+      padding: 10px 8px;
+      border: 3px solid #382939;
+      border-radius: 7px;
+      background: #e85256;
+      box-shadow: inset 0 3px #ff948c, 0 4px #883c48;
+      color: #fff4db;
+      font-size: 18px;
+    }
+
+    .draw:active:enabled { transform: translateY(3px); box-shadow: inset 0 2px #ff948c, 0 1px #883c48; }
+    .draw:disabled { cursor: wait; }
+    .note { margin: 21px 0 0; color: #c4cddd; font-size: 11px; }
+    .note::before { content: "▪ "; color: var(--red); }
+
+    dialog {
+      width: min(440px, calc(100% - 28px));
+      max-height: 78vh;
+      max-height: 78svh;
+      padding: 0;
+      border: 2px solid #6c7a90;
+      border-radius: 10px;
+      color: var(--cream);
+      background: #19253b;
+    }
+
+    dialog::backdrop { background: #060b17bc; }
+    .dialog-head {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: #19253b;
+      border-bottom: 1px solid #46546b;
+    }
+
+    h2 { margin: 0; font-size: 18px; }
+    .close { width: 40px; font-size: 20px; }
+    #panel-body { padding: 2px 16px 16px; }
+    #panel-body h3 { margin: 17px 0 6px; color: #ff9c95; font-size: 14px; }
+    .player-row {
+      display: block;
+      padding: 9px 0;
+      border-bottom: 1px solid #334158;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .player-row small { display: block; margin-top: 3px; color: var(--muted); }
+    a.player-row:hover strong { text-decoration: underline; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    @media (max-width: 480px) {
+      header { padding-block: 8px; }
+      nav { gap: 8px; }
+      nav button { font-size: 12px; }
+      .intro { font-size: 13px; }
+      .marquee { font-size: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">BEARS <b>ARCADE</b></div>
+    <nav aria-label="게임 메뉴">
+      <button id="roster-button" type="button">선수 목록</button>
+      <button id="history-button" type="button">뽑기 기록</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="stands" aria-hidden="true"></div>
+
+    <p class="eyebrow">★ JAMSIL BASEBALL CLUB ★</p>
+    <h1>운명의 <em>베어스</em> 선수</h1>
+    <p class="intro">잠실의 밤, 오늘 나와 인연이 닿을 두산 선수는 누구일까?</p>
+
+    <section class="machine" id="machine" aria-label="두산 베어스 랜덤 선수 뽑기">
+      <div class="marquee"><span>★</span> PLAYER DRAW <span>★</span></div>
+
+      <div class="housing">
+        <div class="screen">
+          <div class="screen-top">
+            <span>BEARS SYSTEM</span>
+            <span class="online">▪ ONLINE</span>
+          </div>
+
+          <svg class="bear" viewBox="0 0 120 94" shape-rendering="crispEdges"
+               role="img" aria-label="남색 모자를 쓰고 타석에 선 픽셀 곰">
+            <ellipse cx="60" cy="86" rx="37" ry="4" fill="#142239"/>
+            <path d="M68 63 99 17 105 11 111 13 112 18 107 24 73 67Z"
+                  fill="#d29a62" stroke="#292a34" stroke-width="2"/>
+            <path d="m98 22 8-9" fill="none" stroke="#f5c88e" stroke-width="2"/>
+            <path d="m40 68-3 12 11 3 8-9 8 1 8 8 10-6-10-13Z"
+                  fill="#ece3cc" stroke="#242b39" stroke-width="2"/>
+            <path d="m37 78 12 2-2 6H31v-4Zm34 0 9-3 8 6v4H73Z" fill="#182338"/>
+            <path d="m42 50-10 9 5 12 11 2 17-1 10-11-10-11Z"
+                  fill="#fbebd1" stroke="#2b2a35" stroke-width="2"/>
+            <path d="m44 54 9 10 11-12M52 64v8" fill="none" stroke="#bf5350" stroke-width="2"/>
+            <path d="M42 71h25v3H42Z" fill="#27354b"/>
+            <g fill="#c48a52" stroke="#292933" stroke-width="2">
+              <circle cx="33" cy="34" r="9"/><circle cx="72" cy="31" r="9"/>
+              <path d="m31 33 8-10 24-2 12 10 2 13-8 10-15 5-16-4-9-10Z"/>
+            </g>
+            <ellipse cx="58" cy="46" rx="13" ry="8" fill="#f5ca91"/>
+            <path d="M41 35h4v5h-4Zm23-1h4v5h-4Zm-11 9h7l-2 4h-3Z" fill="#252730"/>
+            <path d="m56 46 1 3 4 1 3-2" fill="none" stroke="#44322c" stroke-width="1.6"/>
+            <path d="m29 31 2-11 9-8 17-2 11 4 6 12-21 4-20 5Z"
+                  fill="#273a57" stroke="#202532" stroke-width="2"/>
+            <path d="m34 30 25-6 19-1 7 3-10 4-22 1-18 4Z"
+                  fill="#ed595b" stroke="#342936" stroke-width="2"/>
+            <text x="48" y="24" fill="#fff0d5" font-family="monospace" font-size="12" font-weight="bold">B</text>
+            <path d="m39 56 8 1 8 5 8-4 4 5-10 7-14-6Z"
+                  fill="#dab07b" stroke="#382e31" stroke-width="2"/>
+            <path d="m62 56 5-7 6 1 3 5-7 8-7-2Z"
+                  fill="#f0c58d" stroke="#382e31" stroke-width="2"/>
+            <circle cx="15" cy="44" r="6" fill="#fff0d6"/>
+            <path d="m12 40 2 3-1 4m5-7-2 3 2 4" fill="none" stroke="#ce5559"/>
+            <path d="M2 43h5m-2 4h3" stroke="#99b5ca" stroke-width="2"/>
+          </svg>
+
+          <div class="result">
+            <div class="meta" id="meta">잠실 야구장</div>
+            <strong class="name" id="name" aria-hidden="true">BEARS</strong>
+            <div class="detail" id="detail">운명의 선수를 찾는 중…</div>
+            <div class="profile-row">
+              <a id="profile" target="_blank" rel="noopener noreferrer" hidden></a>
+            </div>
+          </div>
+        </div>
+
+        <button class="draw" id="draw" type="button">▶ 선수 뽑기</button>
+      </div>
+    </section>
+
+    <p class="note" id="count"></p>
+    <p class="sr" id="announcement" role="status"></p>
+    <noscript>선수를 뽑으려면 브라우저에서 자바스크립트를 켜줘.</noscript>
+  </main>
+
+  <footer><span>BEARS ARCADE</span><span>두산 베어스 팬메이드 게임</span></footer>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="dialog-head">
+      <h2 id="panel-title"></h2>
+      <button class="close" id="close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="panel-body"></div>
+  </dialog>
+
+  <script>
+    // 기존 게임 명단 76명 + 2027 드래프트 지명 11명 + 신규 육성선수 7명.
+    // 기존 선수의 배번은 기존 명단 기준. 신인의 배번은 임의로 표시하지 않는다.
+    const players = [];
+
+    function addClubPlayers(position, section, rows) {
+      for (const row of rows.trim().split("\n")) {
+        const [name, number, id] = row.trim().split("|");
+        players.push({
+          name, position,
+          info: `등번호 ${number}`,
+          group: "기존 명단",
+          url: `https://www.doosanbears.com/member/${section}/${id}`,
+          linkLabel: "구단 공식 프로필 ↗"
+        });
+      }
+    }
+
+    addClubPlayers("투수", "pitchers", `
+      박치국|1|67266
+      김동주|4|51230
+      타카다 타쿠토|12|56218-1
+      최주형|15|56215
+      김정우|16|68830
+      박정수|17|65639
+      김민규|19|68200
+      김영현|20|51097
+      최승용|28|51264
+      이병헌|29|52204
+      양재훈|30|55215
+      이주호|35|56235
+      최종인|40|50206
+      서준오|41|56241
+      최지강|42|52206
+      이주엽|43|50262
+      이용찬|45|77211
+      곽빈|47|68220
+      웨스 벤자민|48|52043
+      박신지|49|68249
+      이영하|50|66291
+      김유성|55|53262
+      김호준|56|68269
+      최준호|59|53259
+      최원준|61|67263
+      김택연|63|54263
+      윤태호|65|52202
+      최민석|68|55268
+      김한중|95|55221
+      최우인|101|51564
+    `);
+
+    addClubPlayers("포수", "batters", `
+      김기연|22|66112
+      양의지|25|76232
+      박민준|26|53204
+      윤준호|27|53296
+      류현준|67|54219
+    `);
+
+    addClubPlayers("내야수", "batters", `
+      임종성|3|54236
+      박성재|5|51298
+      오명진|6|50208
+      박찬호|7|64646
+      김동준|11|52267
+      이유찬|13|67207
+      강승호|23|63123
+      박지훈|37|50204
+      박준순|52|55252
+      양석환|53|64153
+      안재석|62|51203
+      심건보|117|56217
+    `);
+
+    addClubPlayers("외야수", "batters", `
+      김민석|2|53554
+      전다민|9|54214
+      류승민|14|53404
+      정수빈|31|79231
+      김대한|32|69238
+      김인태|33|63257
+      홍성호|34|66233
+      조수행|51|66209
+      김주오|66|56266
+    `);
+
+    addClubPlayers("투수", "education", `
+      제환유|93|50211
+      임종훈|115|56205
+      정성헌|119|56219
+      안치호|120|56220
+      안민겸|122|56222
+    `);
+
+    addClubPlayers("포수", "education", `
+      김성재|20|55216
+      장규빈|44|50244
+      이희성|121|56221
+    `);
+
+    addClubPlayers("내야수", "education", `
+      신민철|103|52294
+      이선우|108|55224
+      한다현|109|55214
+      김준상|110|55226
+      남태웅|118|56208
+      임서준|125|53293
+    `);
+
+    addClubPlayers("외야수", "education", `
+      천현재|58|52208
+      김문수|102|53205
+      주양준|111|55217
+      엄지민|114|56214
+      임현철|116|56216
+      강태완|124|54268
+    `);
+
+    // 순서는 두산의 1~11라운드 지명 순서.
+    const draft = [
+      ["김지우", "내야수", "서울고"],
+      ["설재민", "포수", "덕수고"],
+      ["정현우", "투수", "동의과학대"],
+      ["이석영", "투수", "동의과학대"],
+      ["조한결", "투수", "선린인터넷고"],
+      ["김도윤", "투수", "광주동성고"],
+      ["박준서", "내야수", "서울컨벤션고"],
+      ["김동환", "투수", "서울동산고"],
+      ["이민준", "외야수", "인하대"],
+      ["김준우", "외야수", "성균관대"],
+      ["이승민", "투수", "부산고"]
+    ];
+
+    draft.forEach(([name, position, school], index) => {
+      players.push({
+        name, position,
+        info: `${index + 1}라운드 · ${school}`,
+        group: "2027 신인 드래프트",
+        url: "https://www.yagoonara.com/draft/2027/teams",
+        linkLabel: "드래프트 지명 명단 ↗"
+      });
+    });
+
+    // 2026-12-01 기준 공개된 스토브리그 육성선수 영입 명단.
+    const development = [
+      ["김도균", "투수"],
+      ["김윤석", "투수"],
+      ["이승재", "외야수"],
+      ["장현빈", "투수"],
+      ["정진우", "투수"],
+      ["정원진", "투수"],
+      ["홍은성", "투수"]
+    ];
+
+    for (const [name, position] of development) {
+      players.push({
+        name, position,
+        info: "육성선수 영입",
+        group: "2027 신규 육성선수",
+        url: "https://namu.wiki/w/" + encodeURIComponent("두산 베어스/2027년/스토브리그"),
+        linkLabel: "시즌 영입 명단 ↗"
+      });
+    }
+
+    const byId = id => document.getElementById(id);
+    const drawButton = byId("draw");
+    const panel = byId("panel");
+    const historyKey = "bears-arcade:draw-history:2027";
+    const positions = ["투수", "포수", "내야수", "외야수"];
+    const nameMap = new Map(players.map(player => [player.name, player]));
+    let history = [];
+    let rolling = false;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
+      if (Array.isArray(saved)) {
+        history = saved.filter(name => nameMap.has(name)).slice(0, 20);
+      }
+    } catch {
+      // 저장이 차단된 브라우저에서도 이번 방문의 추첨은 계속된다.
+    }
+
+    byId("count").textContent = `선수 ${players.length}명 · 매번 같은 확률로 추첨`;
+
+    const sky = document.querySelector(".stars");
+    for (let i = 0; i < 60; i++) {
+      const star = document.createElement("i");
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 90}%`;
+      star.style.opacity = 0.2 + Math.random() * 0.55;
+      sky.append(star);
+    }
+
+    function randomPlayer() {
+      return players[Math.floor(Math.random() * players.length)];
+    }
+
+    function draw() {
+      if (rolling) return;
+      rolling = true;
+
+      const winner = randomPlayer();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const totalSteps = reducedMotion ? 0 : 22;
+
+      byId("machine").classList.add("rolling");
+      drawButton.disabled = true;
+      drawButton.textContent = "선수 뽑는 중…";
+      byId("profile").hidden = true;
+      byId("meta").textContent = "운명의 선수를 찾는 중";
+      byId("detail").textContent = "선수 이름이 멈출 때까지!";
+      byId("announcement").textContent = "선수 추첨 중";
+
+      function finish() {
+        byId("name").textContent = winner.name;
+        byId("meta").textContent = winner.position;
+        byId("detail").textContent = winner.group === "기존 명단"
+          ? winner.info
+          : `${winner.group} · ${winner.info}`;
+
+        const link = byId("profile");
+        link.href = winner.url;
+        link.textContent = winner.linkLabel;
+        link.hidden = false;
+
+        history.unshift(winner.name);
+        history = history.slice(0, 20);
+        try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch {}
+
+        byId("announcement").textContent =
+          `오늘의 운명의 선수는 ${winner.position} ${winner.name}! ${winner.info}.`;
+        byId("machine").classList.remove("rolling");
+        drawButton.disabled = false;
+        drawButton.textContent = "▶ 다시 뽑기";
+        rolling = false;
+
+        if (panel.open && panel.dataset.view === "history") renderHistory();
+      }
+
+      function spin(step) {
+        if (step === totalSteps) {
+          finish();
+          return;
+        }
+        byId("name").textContent = randomPlayer().name;
+        const pause = 40 + 155 * (step / totalSteps) ** 3;
+        setTimeout(() => spin(step + 1), pause);
+      }
+
+      spin(0);
+    }
+
+    function playerRow(player, prefix = "") {
+      const link = document.createElement("a");
+      link.className = "player-row";
+      link.href = player.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      const name = document.createElement("strong");
+      name.textContent = prefix + player.name;
+      const detail = document.createElement("small");
+      detail.textContent = `${player.position} · ${player.info}`;
+      link.append(name, detail);
+      return link;
+    }
+
+    function renderRoster() {
+      byId("panel-title").textContent = `선수 목록 · ${players.length}명`;
+      const body = byId("panel-body");
+      body.replaceChildren();
+
+      function addSection(label, members) {
+        const heading = document.createElement("h3");
+        heading.textContent = `${label} · ${members.length}명`;
+        body.append(heading);
+        members.forEach(player => body.append(playerRow(player)));
+      }
+
+      for (const group of ["2027 신인 드래프트", "2027 신규 육성선수"]) {
+        addSection(group, players.filter(player => player.group === group));
+      }
+      for (const position of positions) {
+        addSection(position, players.filter(player =>
+          player.group === "기존 명단" && player.position === position
+        ));
+      }
+    }
+
+    function renderHistory() {
+      byId("panel-title").textContent = "최근 뽑기 기록";
+      const body = byId("panel-body");
+      body.replaceChildren();
+
+      if (!history.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "첫 번째 추첨 결과가 여기에 남아.";
+        body.append(empty);
+        return;
+      }
+      history.forEach((name, index) => {
+        body.append(playerRow(nameMap.get(name), index === 0 ? "최근 · " : ""));
+      });
+    }
+
+    function openPanel(view) {
+      panel.dataset.view = view;
+      if (view === "roster") renderRoster();
+      else renderHistory();
+      panel.showModal();
+      panel.scrollTop = 0;
+    }
+
+    byId("roster-button").addEventListener("click", () => openPanel("roster"));
+    byId("history-button").addEventListener("click", () => openPanel("history"));
+    byId("close").addEventListener("click", () => panel.close());
+    drawButton.addEventListener("click", draw);
+
+    panel.addEventListener("click", event => {
+      if (event.target !== panel) return;
+      const box = panel.getBoundingClientRect();
+      if (
+        event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom
+      ) panel.close();
+    });
+
+    if (new URLSearchParams(location.search).has("list")) {
+      byId("detail").textContent = "버튼을 누르면 첫 번째 선수를 뽑아.";
+      openPanel("roster");
+    } else {
+      draw();
+    }
+  </script>
+</body>
+</html>
